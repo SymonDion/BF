@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Application</title>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #4CAF50, #2196F3);
+}
+.navbar.scrolled {
+  background: #ffffffe0;
+}
+
+.navbar {
+  background: #ffffff;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  width: 100%;
+  padding: 15px;
+  transition: 0.3s;
+
+}
+.navbar img{
+  width: 100px;
+  border-radius: 40px;
+  box-shadow: 0 3px 30px rgb(150, 148, 148);
+  border: 1px solid rgb(192, 163, 1);
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #252525;
+  font-weight: 500;
+}
+.sidebar {
+  position: fixed;
+  left: -250px;
+  width: 150px;
+  height: 100%;
+  background: #070707bd;
+  color: rgb(252, 247, 247);
+  text-align: center;
+  padding: 20px;
+  transition: 0.3s;
+}
+.sidebar.active {
+  left: 0;
+}
+.sidebar img{
+  width: 100px;
+  border-radius: 100px;
+  border: 2px solid gold;
+}
+.sidebar a{
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem;
+}
+
+.sidebar a:hover{
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem;
+}
+#menuBtn{
+  padding: 1rem;
+  border: none;
+  font-size: 37px;
+  font-weight: 1000;
+  background: #0a3d6200;
+  position: sticky;
+  text-align: end;
+  top: 0;
+  color: rgb(196, 167, 2);
+  z-index: 1000;
+}
+.logo {
+  color: #0b5ed7;
+  font-weight: 1000;
+  font-size: 35px;
+  padding:0.5rem;
+}
+.logo span{
+  color: rgba(240, 216, 5, 0.993);
+  font-weight: 1000;
+  font-size: 35px;
+  padding:0.5rem;
+}
+.nav-btn {
+  background: #0b5ed7;
+  color: #ffffff;
+  padding: 10px 18px;
+}
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease;
+}
+.container img{
+  border-radius: 40px;
+  border: 2px solid gold;
+  width: 150px;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  text-decoration: underline;
+
+}
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+/* FORM */
+form {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  text-align: center;
+}
+
+form input, form select, form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+  width: 300px;
+  font-weight: bold;
+  text-align: center;
+}
+form input:focus, form select:focus, form textarea:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 5px #4CAF50;
+}
+.full {
+  grid-column: span 2;
+}
+/* BUTTON */
+button {
+  grid-column: span 2;
+  padding: 15px;
+  border: none;
+  background: #029dcc;
+  color: #fafafa;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #bbaf01;
+  transform: scale(1.05);
+}
+/* WHATSAPP BUTTON */
+.whatsapp {
+  margin-top: 15px;
+  display: block;
+  text-align: center;
+  background: #25D366;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.whatsapp:hover {
+  transform: scale(1.05);
+}
+/* ANIMATION */
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.site-footer {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 50px 20px 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+.footer-box h2,
+.footer-box h3 {
+  color: #fafafd;
+  margin-bottom: 10px;
+  text-decoration: underline;
+  font-weight: bold;
+}
+.footer-box p,
+.footer-box li {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-box ul li a {
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-box ul li a:hover {
+  color: #e6fd15;
+}
+.footer-box form {
+  display: flex;
+  flex-direction: column;
+}
+.footer-box input {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.footer-box button {
+  padding: 10px;
+  background: #9b0601;
+  border: none;
+  border-radius: 4px;
+  color: #fffcfc;
+  cursor: pointer;
+  font-weight: bold;
+}
+.footer-social {
+  text-align: center;
+  margin: 30px 0;
+}
+.footer-social a {
+  font-size: 22px;
+  margin: 0 10px;
+  color: #e5e7eb;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.footer-social a:hover {
+  color: #22c55e;
+}
+.footer-bottom {
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+#topBtn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background: #fceb02;
+  color: black;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+</style>
+
+   <script defer src="main.js"></script>
+</head>
+<body>
+<nav class="navbar">
+  <br>
+  <h1 class="logo"> Bright <span>Future</span> </h1>
+</nav>
+  <div id="sidebar" class="sidebar">
+    <br><br><br>
+  <img src="img/icon.jpeg">
+  <h2>Contact</h2>
+  <p>📞 0899779541</p>
+  <p>WhatsApp: 0994047333</p>
+    <li><a href="index.html" class="active">Home</a></li>
+    <br><li><a href="about.html">About</a></li>
+    <br><li><a href="services.html">Services</a></li>
+    <br><li><a href="contact.html">Contact</a></li>
+
+<br>  <a href="application.html" class="nav-btn">Apply Now</a>
+</div>
+<button id="menuBtn">☰</button>
+<br><br>
+<div class="container">
+  <img src="img/icon.jpeg" width="200px">
+  <h2>Primary School Application Form</h2>
+  <p class="subtitle">Apply now for admission</p>
+  <form id="applicationForm">
+    <input type="text" name="student_name" placeholder="Student Full Name" required>
+    <br><br><input type="date" name="dob" required>
+    <br><br><select name="gender" required>
+      <option value="">Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+    </select>
+    <br><br><input type="text" name="grade" placeholder="Applying Grade" required>
+    <br><br><input type="text" name="parent_name" placeholder="Parent/Guardian Name" required>
+    <br><br><input type="email" name="email" placeholder="Parent Email" required>
+    <br><br><input type="tel" name="phone" placeholder="Phone Number" required>
+    <br><br><input type="text" name="address" placeholder="Home Address" required>
+    <br><br><textarea class="full" name="message" placeholder="Additional Information"></textarea>
+    <br><br><button type="submit"><i class="fas fa-paper-plane"></i> Submit Application</button>
+  </form>
+  <a class="whatsapp" 
+     href="https://wa.me/265994047333" target="_blank">
+     <i class="fab fa-whatsapp"></i> Apply via WhatsApp
+  </a>
+</div>
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Brand / About -->
+    <div class="footer-box">
+      <h2 class="footer-logo">Bright Future Academy</h2>
+      <p>
+        Bright Future Academy is a modern private secondary school committed to delivering quality education in a
+supportive and disciplined environment.
+      </p>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <br><li><a href="about.html">About</a></li>
+        <br><li><a href="services.html">Services</a></li>
+        <br><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact -->
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:mwafukulture02@gmail.com">📨Brightfuture.com</a></p>
+      <p>Phone: +265 999 000 000</p>
+      <p>Location: Malawi</p>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-box">
+      <h3>Newsletter</h3>
+      <form id="newsletterForm">
+        <input type="email" id="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+        <small id="msg"></small>
+      </form>
+    </div>
+  </div>
+  <!-- Social Media -->
+  <div class="footer-social">
+    <a href="#" aria-label="Facebook">🌐</a>
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Twitter">🐦</a>
+    <a href="#" aria-label="LinkedIn">💼</a>
+  </div>
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>© 2012 - <span id="year"></span>  Bright Future Academy. All rights reserved.</p>
+
+    <button id="topBtn">↑ Back to Top</button>
+  </div>
+</footer>
+
+<script>
+  // Dynamic year
+  document.getElementById("year").textContent = new Date().getFullYear();
+  // Newsletter validation
+  document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("msg");
+    if (email.includes("@")) {
+      msg.textContent = "Subscribed successfully!";
+      msg.style.color = "#22c55e";
+      this.reset();
+    } else {
+      msg.textContent = "Please enter a valid email";
+      msg.style.color = "red";
+    }
+  });
+  // Back to top
+  document.getElementById("topBtn").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+
+
+
+
+<script>
+// INIT EMAILJS
+(function(){
+  emailjs.init("YOUR_PUBLIC_KEY"); // replace this
+})();
+document.getElementById("applicationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+    .then(function() {
+      alert("Application sent successfully!");
+    }, function(error) {
+      alert("Failed to send. Try again.");
+      console.log(error);
+    });
+});
+</script>
+</body>
+</html>

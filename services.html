@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Services</title>
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f5f7fa;
+}
+.navbar.scrolled {
+  background: #ffffffe0;
+}
+
+.navbar {
+  background: #ffffff;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  width: 100%;
+  padding: 15px;
+  transition: 0.3s;
+
+}
+.navbar img{
+  width: 100px;
+  border-radius: 40px;
+  box-shadow: 0 3px 30px rgb(150, 148, 148);
+  border: 1px solid rgb(192, 163, 1);
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #252525;
+  font-weight: 500;
+}
+.sidebar {
+  position: fixed;
+  left: -250px;
+  width: 150px;
+  height: 100%;
+  background: #000422bd;
+  color: rgb(252, 247, 247);
+  text-align: center;
+  padding: 20px;
+  transition: 0.3s;
+}
+.sidebar.active {
+  left: 0;
+}
+.sidebar img{
+  width: 100px;
+  border-radius: 100px;
+  border: 2px solid gold;
+}
+.sidebar a{
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem;
+}
+
+.sidebar a:hover{
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem;
+}
+#menuBtn{
+  padding: 1rem;
+  border: none;
+  font-size: 37px;
+  font-weight: 1000;
+  background: #0a3d6200;
+  position: sticky;
+  text-align: end;
+  top: 0;
+  color: rgb(196, 167, 2);
+  z-index: 1000;
+}
+.logo {
+  color: #0b5ed7;
+  font-weight: 1000;
+  font-size: 35px;
+  padding:0.5rem;
+}
+.logo span{
+  color: rgba(240, 216, 5, 0.993);
+  font-weight: 1000;
+  font-size: 35px;
+  padding:0.5rem;
+}
+.nav-btn {
+  background: #0b5ed7;
+  color: #ffffff;
+  padding: 10px 18px;
+}
+/* SECTION */
+.services {
+  padding: 60px 20px;
+  text-align: center;
+}
+.services h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.services p.subtitle {
+  color: #666;
+  margin-bottom: 40px;
+}
+/* GRID */
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+/* CARD */
+.service-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+/* ICON */
+.service-card i {
+  font-size: 40px;
+  color: #4CAF50;
+  margin-bottom: 15px;
+  transition: 0.4s;
+}
+/* TITLE */
+.service-card h3 {
+  margin-bottom: 10px;
+}
+/* TEXT */
+.service-card p {
+  color: #555;
+  font-size: 14px;
+}
+/* HOVER EFFECT */
+.service-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.service-card:hover i {
+  color: #2196F3;
+  transform: rotate(10deg) scale(1.2);
+}
+/* ANIMATED BACKGROUND GLOW */
+.service-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(120deg, #4CAF50, #2196F3);
+  left: 0;
+  bottom: 0;
+  transition: 0.4s;
+  z-index: 0;
+  opacity: 0.1;
+}
+.service-card:hover::before {
+  height: 100%;
+}
+/* FADE IN ANIMATION */
+.service-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.service-card.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 0.6s ease;
+}
+
+.site-footer {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 50px 20px 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+.footer-box h2,
+.footer-box h3 {
+  color: #fafafd;
+  margin-bottom: 10px;
+  text-decoration: underline;
+  font-weight: bold;
+}
+.footer-box p,
+.footer-box li {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-box ul li a {
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-box ul li a:hover {
+  color: #e6fd15;
+}
+.footer-box form {
+  display: flex;
+  flex-direction: column;
+}
+.footer-box input {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.footer-box button {
+  padding: 10px;
+  background: #9b0601;
+  border: none;
+  border-radius: 4px;
+  color: #fffcfc;
+  cursor: pointer;
+  font-weight: bold;
+}
+.footer-social {
+  text-align: center;
+  margin: 30px 0;
+}
+.footer-social a {
+  font-size: 22px;
+  margin: 0 10px;
+  color: #e5e7eb;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.footer-social a:hover {
+  color: #22c55e;
+}
+.footer-bottom {
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+#topBtn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  background: #fceb02;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+</style>
+
+   <script defer src="main.js"></script>
+</head>
+<body>
+<nav class="navbar">
+  <br>
+  <h1 class="logo"> Bright <span>Future</span> </h1>
+  <img src="img/icon.jpeg">
+</nav>
+  <div id="sidebar" class="sidebar">
+    <br><br><br>
+  <img src="img/icon.jpeg">
+   <br> <br><li><a href="index.html" class="active">Home</a></li>
+    <br><li><a href="about.html">About</a></li>
+    <br><li><a href="services.html">Services</a></li>
+    <br><li><a href="contact.html">Contact</a></li>
+</div>
+<button id="menuBtn">☰</button>
+<br><br><br>
+<section class="services">
+  <h2>Our Services</h2>
+  <p class="subtitle">Providing quality education and holistic development</p>
+  <div class="services-container">
+    <div class="service-card">
+      <i class="fas fa-book-open"></i>
+      <h3>Quality Education</h3>
+      <p>Strong academic programs that build knowledge, creativity, and confidence in every learner.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-child"></i>
+      <h3>Early Childhood Development</h3>
+      <p>Interactive and play-based learning designed to nurture young minds.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-chalkboard-teacher"></i>
+      <h3>Qualified Teachers</h3>
+      <p>Experienced educators dedicated to student success and personal growth.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-school"></i>
+      <h3>Modern Facilities</h3>
+      <p>Well-equipped classrooms that support effective and engaging learning.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-futbol"></i>
+      <h3>Extracurricular Activities</h3>
+      <p>Sports, arts, and clubs that promote creativity and teamwork.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-heart"></i>
+      <h3>Guidance & Counseling</h3>
+      <p>Support systems that ensure emotional and social well-being.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-laptop"></i>
+      <h3>ICT Integration</h3>
+      <p>Technology-driven learning to prepare students for the digital future.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-bus"></i>
+      <h3>Transport Services</h3>
+      <p>Safe and reliable school transport for convenience and security.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-shield-alt"></i>
+      <h3>Health & Safety</h3>
+      <p>A secure environment ensuring the safety and protection of all learners.</p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Brand / About -->
+    <div class="footer-box">
+      <h2 class="footer-logo">Bright Future Academy</h2>
+      <p>
+        Bright Future Academy is a modern private secondary school committed to delivering quality education in a
+supportive and disciplined environment.
+      </p>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <br><li><a href="about.html">About</a></li>
+        <br><li><a href="services.html">Services</a></li>
+        <br><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact -->
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:mwafukulture02@gmail.com">📨Brightfuture.com</a></p>
+      <p>Phone: +265 999 000 000</p>
+      <p>Location: Malawi</p>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-box">
+      <h3>Newsletter</h3>
+      <form id="newsletterForm">
+        <input type="email" id="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+        <small id="msg"></small>
+      </form>
+    </div>
+  </div>
+  <!-- Social Media -->
+  <div class="footer-social">
+    <a href="#" aria-label="Facebook">🌐</a>
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Twitter">🐦</a>
+    <a href="#" aria-label="LinkedIn">💼</a>
+  </div>
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>© 2012 - <span id="year"></span>  Bright Future Academy. All rights reserved.</p>
+
+    <button id="topBtn">↑ Back to Top</button>
+  </div>
+</footer>
+
+<script>
+  // Dynamic year
+  document.getElementById("year").textContent = new Date().getFullYear();
+  // Newsletter validation
+  document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("msg");
+    if (email.includes("@")) {
+      msg.textContent = "Subscribed successfully!";
+      msg.style.color = "#22c55e";
+      this.reset();
+    } else {
+      msg.textContent = "Please enter a valid email";
+      msg.style.color = "red";
+    }
+  });
+  // Back to top
+  document.getElementById("topBtn").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+
+<script>
+// SCROLL ANIMATION
+const cards = document.querySelectorAll('.service-card');
+function showCards() {
+  const triggerBottom = window.innerHeight * 0.85;
+  cards.forEach(card => {
+    const cardTop = card.getBoundingClientRect().top;
+    if(cardTop < triggerBottom) {
+      card.classList.add('show');
+    }
+  });
+}
+window.addEventListener('scroll', showCards);
+window.addEventListener('load', showCards);
+</script>
+</body>
+</html>

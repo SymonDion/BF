@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact | LOYALTY</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+  </script>
+  <script defer src="contact.js"></script>
+    <script defer src="main.js"></script>
+</head>
+<body>
+<nav class="navbar">
+  <br>
+  <h1 class="logo"> Bright <span>Future</span> </h1>
+  <img src="img/icon.jpeg">
+</nav>
+  <div id="sidebar" class="sidebar">
+    <br><br><br>
+  <img src="img/icon.jpeg">
+  <h2>Contact</h2>
+  <p>📞 0899779541</p>
+  <p>WhatsApp: 0994047333</p>
+    <li><a href="index.html" class="active">Home</a></li>
+    <br><li><a href="about.html">About</a></li>
+    <br><li><a href="services.html">Services</a></li>
+    <br><li><a href="contact.html">Contact</a></li>
+
+<br>  <a href="application.html" class="nav-btn">Apply Now</a>
+</div>
+<button id="menuBtn">☰</button>
+
+  <br><br><br><br>
+
+<section class="page-hero">
+  <h2>Contact Us</h2>
+  <p>Let’s grow your business together</p>
+</section>
+  <form id="contactForm">
+  <br><br>
+    <input type="text" name="name" placeholder="Your Name" required>
+    <br><br><input type="email" name="email" placeholder="Your Email" required>
+    <br><br><input type="text" name="subject" placeholder="Subject" required>
+    <br><br><textarea name="message" placeholder="Your Message" required></textarea>
+    <br><br><button type="submit">Send Message</button>
+  <br><br></form>
+</section>
+<h3>🌍 Map Integration</h3>
+
+<p>GPS Coordinates: -15.7861, 35.0058</p>
+</div>
+<div class="map">
+<iframe 
+src="https://maps.google.com/maps?q=-13.9626,33.7741&z=15&output=embed"
+width="100%" height="400" padding="1rem">
+</iframe>
+</div>
+<div class="contactD">
+<h1>Contact Information</h1>
+<br>
+  <h2>Phone Number :</h2> <p>0994047333 / 0899779541</p>
+<h2>WhatsApp Number:</h2> <p>0994047333</p> 
+<h2>Address:</h2> <p>info@brightfutureacademy.mw</p>
+  
+   <h2>Physical Address:</h2> <p>Area 25, Near Trading Centre, Blantyre, Malawi</p>
+    <h2>Nearest Landmark:</h2> <p>Opposite Area 25 Market</p>
+  <h2>District / City:</h2> <p>Blantyre</p>
+</div>
+<footer class="site-footer">
+  <div class="footer-container">
+    <!-- Brand / About -->
+    <div class="footer-box">
+      <h2 class="footer-logo">Bright Future Academy</h2>
+      <p>
+        Bright Future Academy is a modern private secondary school committed to delivering quality education in a
+supportive and disciplined environment.
+      </p>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <br><li><a href="about.html">About</a></li>
+        <br><li><a href="services.html">Services</a></li>
+        <br><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact -->
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:mwafukulture02@gmail.com">📨Brightfuture.com</a></p>
+      <p>Phone: +265 999 000 000</p>
+      <p>Location: Malawi</p>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-box">
+      <h3>Newsletter</h3>
+      <form id="newsletterForm">
+        <input type="email" id="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+        <small id="msg"></small>
+      </form>
+    </div>
+  </div>
+  <!-- Social Media -->
+  <div class="footer-social">
+    <a href="#" aria-label="Facebook">🌐</a>
+    <a href="#" aria-label="Instagram">📸</a>
+    <a href="#" aria-label="Twitter">🐦</a>
+    <a href="#" aria-label="LinkedIn">💼</a>
+  </div>
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>© 2012 - <span id="year"></span>  Bright Future Academy. All rights reserved.</p>
+
+    <button id="topBtn">↑ Back to Top</button>
+  </div>
+</footer>
+
+<script>
+  // Dynamic year
+  document.getElementById("year").textContent = new Date().getFullYear();
+  // Newsletter validation
+  document.getElementById("newsletterForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("msg");
+    if (email.includes("@")) {
+      msg.textContent = "Subscribed successfully!";
+      msg.style.color = "#22c55e";
+      this.reset();
+    } else {
+      msg.textContent = "Please enter a valid email";
+      msg.style.color = "red";
+    }
+  });
+  // Back to top
+  document.getElementById("topBtn").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
